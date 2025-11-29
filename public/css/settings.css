@@ -1,0 +1,668 @@
+main {
+    display: flex;
+    flex-direction: row;
+    max-width: 1400px;
+    background: var(--gray-50);
+}
+/* === ASIDE NAVIGATION === */
+aside {
+    width: 280px;
+    min-height: 100vh;
+    background: var(--gray-100);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-right: 1px solid var(--gray-400);
+    padding: 2rem 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    transition: var(--transition);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Page Header */
+aside .page-name {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--gray-200);
+    margin-bottom: 0.5rem;
+}
+
+aside .page-name a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: var(--primary);
+    color: var(--gray-50);
+    border-radius: 12px;
+    font-size: 1.1rem;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    box-shadow: var(--shadow-sm);
+}
+
+aside .page-name a:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: var(--shadow-sm);
+}
+
+aside .page-name h3 {
+    font-weight: 700;
+    color: var(--gray-900);
+    margin: 0;
+    letter-spacing: -0.5px;
+}
+
+[data-theme="dark"] aside .page-name h3 {
+    color: var(--gray-50);
+}
+
+[data-theme="dark"] aside .page-name {
+    border-bottom-color: var(--gray-700);
+}
+
+/* Nav List */
+main aside nav{
+    background: var(--gray-100);
+}
+aside nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+aside nav ul li a {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.85rem 1rem;
+    border-radius: 14px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: var(--gray-600);
+    background: transparent;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+aside nav ul li a::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--primary);
+    transform: scaleY(0);
+    transition: transform var(--transition);
+    border-radius: 0 4px 4px 0;
+}
+
+aside nav ul li a i {
+    font-size: 1.15rem;
+    width: 28px;
+    text-align: center;
+    color: var(--gray-500);
+    transition: var(--transition);
+}
+
+aside nav ul li a:hover {
+    background: var(--gray-100);
+    color: var(--gray-900);
+    transform: translateX(4px);
+    box-shadow: var(--shadow-sm);
+}
+
+aside nav ul li a:hover i {
+    color: var(--primary);
+}
+
+aside nav ul li a.active-nav {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: var(--gray-50);
+    font-weight: 600;
+    box-shadow: var(--shadow-sm);
+}
+
+aside nav ul li a.active-nav::before {
+    transform: scaleY(1);
+}
+
+aside nav ul li a.active-nav i {
+    color: var(--gray-50);
+    transform: scale(1.1);
+}
+
+/* Dark Mode */
+[data-theme="dark"] aside nav ul li a {
+    color: var(--gray-300);
+}
+
+[data-theme="dark"] aside nav ul li a:hover {
+    background: var(--gray-800);
+    color: var(--gray-50);
+}
+
+[data-theme="dark"] aside nav ul li a.active-nav {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    box-shadow: var(--shadow-sm);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    aside {
+        position: fixed;
+        top: 0;
+        left: -280px;
+        height: 100vh;
+        width: 280px;
+        z-index: 999;
+        padding: 1.5rem;
+        transition: left 0.3s ease;
+        overflow-y: auto;
+    }
+
+    aside.open {
+        left: 0;
+        box-shadow: var(--shadow-lg);
+    }
+
+    /* Overlay */
+    .aside-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: var(--shadow-sm);
+        backdrop-filter: blur(4px);
+        z-index: 998;
+        opacity: 0;
+        visibility: hidden;
+        transition: var(--transition);
+    }
+
+    .aside-overlay.show {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    main {
+        margin-left: 0 !important;
+    }
+}
+
+/* Mobile Toggle Button (Add to header or main) */
+.aside-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--gray-700);
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 8px;
+    transition: var(--transition);
+}
+
+.aside-toggle:hover {
+    background: var(--gray-100);
+    color: var(--primary);
+}
+
+@media (max-width: 900px) {
+    .aside-toggle {
+        display: block;
+    }
+}
+section {
+    flex: 1;
+    padding: 2rem;
+    height: auto;
+    background: var(--gray-100);
+}
+section .section-header{
+    margin-bottom: 1.5rem;
+}
+section.profile,
+section.security,
+section.notifications,
+section.data,
+section.help {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+section .section-content form .profile-picture-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+section .section-content form .profile-picture-container .profile-picture {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+section .section-content form .profile-picture-container .profile-picture img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--gray-200);
+}
+section .section-content form .profile-picture-container .profile-picture-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+section .section-content form .profile-picture-container .profile-picture-actions button {
+    border: none;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    font-size: 0.8em;
+    cursor: pointer;
+    transition: var(--transition);
+}
+section .section-content form .profile-picture-container .profile-picture-actions .upload-picture {
+    background: var(--primary);
+    color: var(--gray-50);
+}
+section .section-content form .profile-picture-container .profile-picture-actions .upload-picture:hover {
+    background: var(--primary-dark);
+}
+section .section-content form .profile-picture-container .profile-picture-actions .delete {
+    background: var(--red-light);
+    color: var(--gray-50);
+}
+section .section-content form .profile-picture-container .profile-picture-actions .delete:hover {
+    background: var(--red);
+}
+section .section-content form .input-m {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--gray-200);
+}
+section .section-content form .multi-field {
+    display: flex;
+    flex-direction: column;
+}
+section .section-content form .input-m .multi-row {
+    display: flex;
+    justify-content: space-between;
+}
+section .section-content form .input-m .input-group input,
+section .section-content form .input-m .input-group select {
+    border: 1px solid var(--gray-300);
+    background: none;
+    outline: none;
+    width: 25rem;
+    height: 2.5rem;
+    padding-left: 10px;
+    border-radius: var(--radius-sm);
+    color: var(--gray-900);
+    font-size: 0.9em;
+    transition: var(--transition);
+}
+section .section-content form .input-m .input-group input:focus,
+section .section-content form .input-m .input-group select:focus {
+    border: 2px solid var(--primary);
+}
+section .section-content form .input-m .input-group button {
+    background: none;
+    border: 1px solid var(--gray-600);
+    border-radius: 1rem;
+    font-size: 0.8em;
+    padding: 8px 10px;
+    cursor: pointer;
+    color: var(--gray-900);
+}
+section .section-content form .input-m .input-group button:hover {
+    background: var(--gray-50);
+}
+section .section-content form .input-m .add-btn {
+    width: 10rem;
+    background: none;
+    border: 1px solid var(--gray-600);
+    border-radius: 1rem;
+    font-size: 0.8em;
+    padding: 8px 10px;
+    cursor: pointer;
+    color: var(--gray-900);
+}
+section .section-content form .input-m .add-btn:hover {
+    background: var(--gray-50);
+}
+#qrcode {
+    margin: 10px 0;
+    display: inline-block;
+}
+#qrcode img {
+    border: 1px solid var(--gray-300);
+    padding: 5px;
+}
+section .section-content .error-messages,
+section .section-content .success-message {
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-radius: var(--radius-sm);
+}
+section .section-content .error-messages {
+    background: var(--red-light);
+    color: var(--red);
+}
+section .section-content .success-message {
+    background: var(--green-light);
+    color: var(--green);
+}
+section .section-content .form-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+section .section-content .form-actions .save-btn {
+    background: var(--primary);
+    color: var(--gray-50);
+    border: none;
+    padding: 10px 20px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: .9em;
+}
+section .section-content .form-actions .save-btn:hover {
+    background: var(--primary-dark);
+}
+section .section-content .form-actions .cancel-btn {
+    background: var(--gray-200);
+    color: var(--gray-900);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    font-size: .9em;
+}
+section .section-content .form-actions .cancel-btn:hover {
+    background: var(--gray-300);
+}
+.checkbox-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0.5rem 0;
+}
+.checkbox-wrapper input[type="checkbox"] {
+    display: none;
+}
+.checkbox-wrapper label {
+    position: relative;
+    padding-left: 35px;
+    cursor: pointer;
+    font-size: 0.9em;
+    line-height: 24px;
+    user-select: none;
+}
+.checkbox-wrapper label:before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--gray-400);
+    border-radius: 6px;
+    background: var(--gray-50);
+    transition: var(--transition);
+}
+.checkbox-wrapper input[type="checkbox"]:checked + label:before {
+    background: var(--primary);
+    border-color: var(--primary-dark);
+}
+.checkbox-wrapper label:after {
+    content: '';
+    position: absolute;
+    left: 9px;
+    top: 5px;
+    width: 6px;
+    height: 12px;
+    border: solid var(--gray-50);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    opacity: 0;
+    transition: var(--transition);
+}
+.checkbox-wrapper input[type="checkbox"]:checked + label:after {
+    opacity: 1;
+}
+/* Help Section Styling */
+.help-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+.faq {
+    background: var(--gray-50);
+    border-radius: 1rem;
+    padding: 2rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.faq h4 {
+    color: var(--primary);
+    margin-bottom: 1.5rem;
+    font-size: 1.2em;
+    border-bottom: 2px solid var(--primary);
+    padding-bottom: 0.5rem;
+}
+.faq-item {
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--gray-600);
+    padding-bottom: 1rem;
+}
+.faq-item:last-child {
+    border-bottom: none;
+}
+.faq-question {
+    font-weight: 600;
+    color: var(--gray-900);
+    margin-bottom: 0.5rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.faq-question:after {
+    content: '+';
+    font-size: 1.2em;
+    color: var(--primary);
+}
+.faq-answer {
+    color: var(--gray-600);
+    font-size: 0.9em;
+    line-height: 1.6;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height var(--transition);
+}
+.faq-item.active .faq-question:after {
+    content: '-';
+}
+.faq-item.active .faq-answer {
+    max-height: 500px;
+    margin-top: 0.5rem;
+}
+.support-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    background: var(--gray-50);
+    border-radius: 1rem;
+    padding: 2rem;
+    box-shadow: var(--shadow-sm);
+}
+.support-links a {
+    text-decoration: none;
+    color: var(--primary);
+    padding: 1rem;
+    border-radius: 0.5rem;
+    background: rgba(124, 32, 217, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: var(--transition);
+}
+.support-links a:hover {
+    background: rgba(124, 32, 217, 0.1);
+    transform: translateX(5px);
+}
+.support-links a i {
+    font-size: 1.2em;
+}
+section .section-content form .input-m .help-text {
+    font-size: 0.8em;
+    color: var(--gray-500);
+    margin-top: 0.5rem;
+    line-height: 1.4;
+}
+/* Add to your settings.css file */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--shadow-sm);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+.modal-content {
+    background: var(--gray-50);
+    padding: 24px;
+    border-radius: 12px;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: var(--shadow-lg);
+}
+.modal h4 {
+    margin: 0 0 16px;
+    color: var(--primary);
+}
+.modal .input-group {
+    margin: 16px 0;
+}
+.modal-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+.btn-verify {
+    background: var(--primary);
+    color: var(--gray-50);
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.btn-cancel {
+    background: var(--gray-300);
+    color: var(--gray-900);
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.dark section .section-content form .input-m .help-text {
+    color: var(--gray-500);
+}
+.dark aside {
+    background: var(--gray-900);
+    border-right-color: var(--gray-700);
+}
+.dark aside nav .page-name a {
+    background: var(--gray-800);
+    color: var(--gray-50);
+}
+.dark aside nav ul li a {
+    background: var(--gray-700);
+    color: var(--gray-300);
+}
+.dark aside nav ul li a:hover {
+    background: var(--gray-600);
+    color: var(--gray-50);
+}
+.dark aside nav ul li a.active-nav {
+    background: var(--primary);
+    color: var(--gray-50);
+}
+.dark section .section-content form .input-m .input-group input,
+.dark section .section-content form .input-m .input-group select {
+    background: var(--gray-800);
+    border-color: var(--gray-700);
+    color: var(--gray-50);
+}
+.dark section .section-content form .input-m .input-group input:focus,
+.dark section .section-content form .input-m .input-group select:focus {
+    border-color: var(--primary);
+}
+.dark section .section-content .error-messages {
+    background: var(--red);
+    color: var(--red-light);
+}
+.dark section .section-content .success-message {
+    background: var(--green);
+    color: var(--green-light);
+}
+.dark .faq,
+.dark .support-links {
+    background: var(--gray-800);
+}
+.dark .checkbox-wrapper label:before {
+    background: var(--gray-700);
+    border-color: var(--gray-600);
+}
+.dark .checkbox-wrapper input[type="checkbox"]:checked + label:before {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+}
+.dark .faq-question {
+    color: var(--gray-50);
+}
+.dark .faq-answer {
+    color: var(--gray-300);
+}
+.dark .support-links a {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--gray-50);
+}
+.dark .support-links a:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+@media (max-width: 900px) {
+    aside {
+        position: relative;
+        width: 100%;
+        height: auto;
+        top: auto;
+        bottom: auto;
+    }
+    section {
+        margin-left: 0;
+    }
+}

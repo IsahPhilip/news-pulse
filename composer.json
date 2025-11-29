@@ -1,0 +1,34 @@
+{
+    "name": "news-pulse/news-pulse",
+    "description": "NewsPulse - A dynamic news reporting website with user authentication and admin panel",
+    "type": "project",
+    "require": {
+        "firebase/php-jwt": "^6.0",
+        "vlucas/phpdotenv": "^5.4",
+        "league/oauth2-google": "^4.0",
+        "league/oauth2-facebook": "^2.2",
+        "spomky-labs/otphp": "^11.3"
+    },
+    "autoload": {
+        "psr-4": {
+            "NewsPulse\\": "src/"
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Isah Philip Sambo",
+            "email": "isahphilip50@gmail.com"
+        }
+    ],
+    "scripts": {
+        "post-install-cmd": [
+            "echo 'Dependencies installed successfully!'"
+        ],
+        "post-update-cmd": [
+            "echo 'Dependencies updated successfully!'"
+        ]
+    }
+}

@@ -1,0 +1,290 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --primary-color: #7c20d9;
+    --primary-color-dark: #651ab1;
+    --secondary-color: #efb6fb;
+    --white: #fff;
+    --offwhite-color: #f8f9fa;
+    --gray-color-one: #e7e7e7;
+    --gray-color-two: #343a40;
+    --bold-gray-color: #161616;
+    --dark-color: #0f1011;
+    --border-color: #dee2e6;
+    --red: #dc3545;
+    --green: #28a745;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+    font-family: 'Poppins', sans-serif;
+    text-decoration: none;
+}
+body {
+    line-height: 1.6;
+    color: var(--gray-color-two);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 10px;
+    min-height: 100vh;
+    background: var(--offwhite-color);
+}
+h1{
+    font-size: 3em;
+    font-weight: 500;
+    color: var(--bold-gray-color);
+}
+h2{
+    font-size: 1.5em;
+    font-weight: 700;
+    color: var(--bold-gray-color);
+}
+h3{
+    font-size: 1.1em;
+    font-weight: 600;
+    color: var(--bold-gray-color);
+}
+h4{
+    font-size: 0.9em;
+    font-weight: 600;
+    color: var(--bold-gray-color);
+}
+p{
+    font-size: 0.8em;
+    color: var(--gray-color-two);
+}
+.error-message {
+    background: #ffebee;
+    color: var(--red);
+    padding: 10px;
+    border-radius: 0.5rem;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+.success-message {
+    background: #e8f5e9;
+    color: var(--green);
+    padding: 10px;
+    border-radius: 0.5rem;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+.container{
+    display: flex;
+    padding: 15px;
+    width: 100%;
+    height: 100vh;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 1rem;
+    margin-bottom: 5rem;
+}
+.container .form-image{
+    flex: 1;
+}
+.container .form-image .image-carousel{
+    position: relative;
+    border-radius: .5rem;
+    height: 100%;
+    overflow: hidden;
+}
+.container .form-image .image-carousel .back-to-website{
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 5px 10px;
+    font-size: .8em;
+    border-radius: 2rem;
+    color: var(--bold-gray-color);
+    background: rgba(255, 255, 255, 0.5);
+    z-index: 1001;
+}
+.container .form-image .image-carousel .back-to-website i{
+    font-size: 1em;
+    color: var(--bold-gray-color);
+}
+.container .form-image .image-carousel .image-wrapper {
+    display: flex;
+    transition: transform 0.5s ease;
+    height: 100%;
+}
+.container .form-image .image-carousel .image {
+    min-width: 100%;
+    height: 100%;
+    position: relative;
+}
+.container .form-image .image-carousel .image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.container .form-image .image-carousel .image-text {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    color: var(--white);
+    font-size: 1.5em;
+    font-weight: 600;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
+}
+.container .form-image .image-carousel .image-pagination {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+}
+.container .form-image .image-carousel .image-pagination span {
+    width: 50px;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 2rem;
+    cursor: pointer;
+}
+.container .form-image .image-carousel .image-pagination span.active {
+    background: var(--white);
+}
+.container .form-container{
+    flex: 1;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.container .form-container form{
+    width: 500px;
+}
+.container .form-container form .no-class{
+    margin-bottom: 2.5rem;
+}
+.container .form-container form p a{
+    color: var(--primary-color);
+}
+.container .form-container form .input-group{
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+.container .form-container form .input{
+    flex: 1;
+    display: flex;
+    align-items: center;
+    height: 2.5rem;
+    margin-bottom: 1rem;
+    border-radius: .5rem;
+    border: 1px solid #c4c4c4;
+    background: var(--gray-color-one);
+    overflow: hidden;
+}
+.container .form-container form .input span{
+    padding: 5px 10px;
+}
+.container .form-container form .input span i{
+    color: var(--primary-color);
+}
+.container .form-container form .input input{
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: none;
+}
+.container .form-container form .input .toggle-password {
+    cursor: pointer;
+    padding: 0 10px;
+}
+.agreement, .remember{
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    margin-bottom: 1rem;
+}
+.agreement input, .remember input{
+    accent-color: var(--primary-color);
+    cursor: pointer;
+}
+.container .form-container form .agreement p a{
+    color: var(--primary-color);
+}
+.container .form-container form .submit-btn{
+    width: 100%;
+    height: 2.5rem;
+    border: none;
+    color: var(--white);
+    border-radius: .5rem;
+    background: var(--primary-color);
+    cursor: pointer;
+    transition: background 0.3s;
+}
+.container .form-container form .submit-btn:hover{
+    background: var(--primary-color-dark);
+}
+.container .form-container form .or::before{
+    position: relative;
+    content: '';
+    flex: 1;
+    height: .1rem;
+    background: #c4c4c4;
+}
+.container .form-container form .or::after{
+    position: relative;
+    content: '';
+    flex: 1;
+    height: .1rem;
+    background: #c4c4c4;
+}
+.container .form-container form .or{
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    margin: 1rem 0;
+}
+.container .form-container form .form-alt{
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+.container .form-container form .form-alt .social-login{
+    flex: 1;
+    height: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    border: 1px solid var(--bold-gray-color);
+    color: var(--bold-gray-color);
+    font-size: .9em;
+    border-radius: .5rem;
+    transition: background 0.3s;
+}
+.social-login:hover {
+    background: var(--gray-color-one);
+}
+.container .form-container form .form-alt .social-login img{
+    width: 30px;
+}
+
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+        height: auto;
+        padding: 10px;
+    }
+    .container .form-image,
+    .container .form-container {
+        flex: 100%;
+    }
+    .container .form-container form {
+        width: 100%;
+    }
+    .image-carousel .image-text {
+        font-size: 1.2em;
+    }
+}
